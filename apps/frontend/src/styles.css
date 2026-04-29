@@ -1,0 +1,281 @@
+:root {
+  color: #172026;
+  background: #f4f6f8;
+  font-family:
+    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+.shell {
+  min-height: 100vh;
+  padding: 24px;
+}
+
+.workspace {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  max-width: 1120px;
+  min-height: calc(100vh - 48px);
+  margin: 0 auto;
+  overflow: hidden;
+  border: 1px solid #d8dee4;
+  border-radius: 8px;
+  background: #ffffff;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 18px 20px;
+  border-bottom: 1px solid #e4e8ec;
+}
+
+.controls {
+  display: grid;
+  gap: 8px;
+  min-width: min(620px, 100%);
+}
+
+.topbar h1 {
+  margin: 0;
+  font-size: 22px;
+}
+
+.topbar p {
+  margin: 4px 0 0;
+  color: #65717c;
+}
+
+.courseSwitch {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+  padding: 4px;
+  border: 1px solid #dbe1e7;
+  border-radius: 8px;
+  background: #f7f9fb;
+}
+
+.dimensionSwitch,
+.modelSwitch {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  justify-self: end;
+  width: 220px;
+  padding: 4px;
+  border: 1px solid #dbe1e7;
+  border-radius: 8px;
+  background: #f7f9fb;
+}
+
+.courseSwitch button,
+.dimensionSwitch button,
+.modelSwitch button {
+  min-height: 38px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 6px;
+  color: #43515d;
+  background: transparent;
+  cursor: pointer;
+}
+
+.courseSwitch button.active,
+.dimensionSwitch button.active,
+.modelSwitch button.active {
+  color: #ffffff;
+  background: #0f766e;
+}
+
+.messages {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  overflow-y: auto;
+  padding: 22px;
+  background: #fbfcfd;
+}
+
+.emptyState {
+  max-width: 560px;
+  margin: auto;
+  text-align: center;
+}
+
+.emptyState h2 {
+  margin: 0 0 8px;
+  font-size: 28px;
+}
+
+.emptyState p {
+  margin: 0;
+  color: #687580;
+}
+
+.message {
+  max-width: 78%;
+  padding: 14px 16px;
+  border-radius: 8px;
+  line-height: 1.55;
+}
+
+.messageText {
+  display: grid;
+  gap: 10px;
+}
+
+.messageText h3,
+.messageText h4,
+.messageText h5,
+.messageText p,
+.messageText ul,
+.messageText ol {
+  margin: 0;
+}
+
+.messageText p {
+  white-space: pre-wrap;
+}
+
+.messageText h3,
+.messageText h4,
+.messageText h5 {
+  font-size: 16px;
+  line-height: 1.35;
+}
+
+.messageText ul,
+.messageText ol {
+  display: grid;
+  gap: 6px;
+  padding-left: 22px;
+}
+
+.messageText code {
+  padding: 2px 5px;
+  border-radius: 4px;
+  background: #eef2f5;
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  font-size: 0.92em;
+}
+
+.message.user {
+  align-self: flex-end;
+  color: #ffffff;
+  background: #2563eb;
+}
+
+.message.assistant {
+  align-self: flex-start;
+  border: 1px solid #dce2e8;
+  background: #ffffff;
+}
+
+.sources {
+  display: grid;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.sources details {
+  padding: 8px 10px;
+  border: 1px solid #dfe5ea;
+  border-radius: 6px;
+  background: #f7faf9;
+}
+
+.sources summary {
+  cursor: pointer;
+  color: #0f766e;
+  font-weight: 650;
+}
+
+.sources p {
+  margin-top: 8px;
+  color: #4f5b66;
+  font-size: 14px;
+}
+
+.loading {
+  align-self: flex-start;
+  color: #65717c;
+}
+
+.composer {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 10px;
+  padding: 16px;
+  border-top: 1px solid #e4e8ec;
+  background: #ffffff;
+}
+
+.composer input {
+  min-width: 0;
+  height: 46px;
+  padding: 0 14px;
+  border: 1px solid #cfd7df;
+  border-radius: 8px;
+}
+
+.composer button {
+  width: 92px;
+  height: 46px;
+  border: 0;
+  border-radius: 8px;
+  color: #ffffff;
+  background: #0f766e;
+  cursor: pointer;
+}
+
+.composer button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+@media (max-width: 760px) {
+  .shell {
+    padding: 0;
+  }
+
+  .workspace {
+    min-height: 100vh;
+    border: 0;
+    border-radius: 0;
+  }
+
+  .topbar {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .courseSwitch {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    min-width: 0;
+  }
+
+  .controls,
+  .dimensionSwitch,
+  .modelSwitch {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .message {
+    max-width: 100%;
+  }
+}
