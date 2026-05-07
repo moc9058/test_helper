@@ -138,24 +138,45 @@ input {
   gap: 10px;
 }
 
+.messageText h1,
+.messageText h2,
 .messageText h3,
 .messageText h4,
 .messageText h5,
 .messageText p,
 .messageText ul,
-.messageText ol {
+.messageText ol,
+.messageText blockquote,
+.messageText pre {
   margin: 0;
 }
 
-.messageText p {
-  white-space: pre-wrap;
-}
-
+.messageText h1,
+.messageText h2,
 .messageText h3,
 .messageText h4,
 .messageText h5 {
   font-size: 16px;
   line-height: 1.35;
+}
+
+.messageText blockquote {
+  padding: 4px 12px;
+  border-left: 3px solid #d0d7de;
+  color: #57606a;
+}
+
+.messageText pre {
+  padding: 10px 14px;
+  border-radius: 6px;
+  background: #eef2f5;
+  overflow-x: auto;
+}
+
+.messageText pre code {
+  padding: 0;
+  background: none;
+  font-size: 0.9em;
 }
 
 .messageText ul,

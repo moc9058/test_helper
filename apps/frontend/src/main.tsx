@@ -1,5 +1,6 @@
 import React, { FormEvent, useMemo, useState } from "react";
 import { createRoot } from "react-dom/client";
+import ReactMarkdown from "react-markdown";
 import "./styles.css";
 
 const apiBaseUrl = import.meta.env.VITE_API_BASE_URL ?? "http://localhost:8080";
@@ -38,79 +39,10 @@ type Message = {
   sources?: Source[];
 };
 
-function renderInlineMarkdown(text: string): React.ReactNode[] {
-  const nodes: React.ReactNode[] = [];
-  const pattern = /(`[^`]+`|\*\*[^*]+\*\*|\*[^*]+\*)/g;
-  let lastIndex = 0;
-  let match: RegExpExecArray | null;
-
-  while ((match = pattern.exec(text)) !== null) {
-    if (match.index > lastIndex) {
-      nodes.push(text.slice(lastIndex, match.index));
-    }
-
-    const token = match[0];
-    if (token.startsWith("`")) {
-      nodes.push(<code key={`code-${match.index}`}>{token.slice(1, -1)}</code>);
-    } else if (token.startsWith("**")) {
-      nodes.push(<strong key={`bold-${match.index}`}>{token.slice(2, -2)}</strong>);
-    } else {
-      nodes.push(<em key={`em-${match.index}`}>{token.slice(1, -1)}</em>);
-    }
-    lastIndex = pattern.lastIndex;
-  }
-
-  if (lastIndex < text.length) {
-    nodes.push(text.slice(lastIndex));
-  }
-
-  return nodes;
-}
-
-function renderList(lines: string[], ordered: boolean, key: string) {
-  const items = lines.map((line) => line.replace(ordered ? /^\d+\.\s+/ : /^[-*]\s+/, ""));
-  const ListTag = ordered ? "ol" : "ul";
-
-  return (
-    <ListTag key={key}>
-      {items.map((item, index) => (
-        <li key={`${item.slice(0, 20)}-${index}`}>{renderInlineMarkdown(item)}</li>
-      ))}
-    </ListTag>
-  );
-}
-
 function MessageText({ text }: { text: string }) {
-  const blocks = text.split(/\n{2,}/);
-
   return (
     <div className="messageText">
-      {blocks.map((block, blockIndex) => {
-        const lines = block.split("\n");
-        const heading = block.match(/^(#{1,3})\s+(.+)$/);
-        const isUnorderedList = lines.every((line) => /^[-*]\s+/.test(line));
-        const isOrderedList = lines.every((line) => /^\d+\.\s+/.test(line));
-
-        if (heading) {
-          const HeadingTag = `h${Math.min(heading[1].length + 2, 5)}` as "h3" | "h4" | "h5";
-          return <HeadingTag key={`${block.slice(0, 20)}-${blockIndex}`}>{renderInlineMarkdown(heading[2])}</HeadingTag>;
-        }
-
-        if (isUnorderedList || isOrderedList) {
-          return renderList(lines, isOrderedList, `${block.slice(0, 20)}-${blockIndex}`);
-        }
-
-        return (
-          <p key={`${block.slice(0, 20)}-${blockIndex}`}>
-            {lines.map((line, lineIndex) => (
-              <React.Fragment key={`${line.slice(0, 20)}-${lineIndex}`}>
-                {lineIndex > 0 ? <br /> : null}
-                {renderInlineMarkdown(line)}
-              </React.Fragment>
-            ))}
-          </p>
-        );
-      })}
+      <ReactMarkdown>{text}</ReactMarkdown>
     </div>
   );
 }
@@ -239,10 +171,10 @@ function App() {
                 <MessageText text={message.text} />
                 {message.sources?.length ? (
                   <div className="sources">
-                    {message.sources.slice(0, 4).map((source) => (
+                    {message.sources.slice(0, 4).map((source, sourceIndex) => (
                       <details key={`${source.fileName}-${source.chunkIndex}`}>
                         <summary>
-                          {source.fileName} · chunk {source.chunkIndex}
+                          Source {sourceIndex + 1}
                         </summary>
                         <p>{source.snippet}</p>
                       </details>
