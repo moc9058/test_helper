@@ -121,7 +121,8 @@ gcloud run deploy "${FRONTEND_SERVICE}" \
   --project "${PROJECT_ID}" \
   --region "${REGION}" \
   --platform managed \
-  --allow-unauthenticated
+  --allow-unauthenticated \
+  --min-instances 1
 
 FRONTEND_URL="$(gcloud run services describe "${FRONTEND_SERVICE}" \
   --project "${PROJECT_ID}" \
